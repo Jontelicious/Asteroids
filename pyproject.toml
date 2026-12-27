@@ -1,7 +1,7 @@
 [project]
 name = "my-asteroids"
 version = "0.1.0"
-description = "Add your description here"
+description = "A retro Asteroids arcade recreation built with Python and Pygame, exploring game loops, sprites and collision detection."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
