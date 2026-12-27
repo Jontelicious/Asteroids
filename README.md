@@ -89,4 +89,12 @@ The suite does not exercise physical keyboard input or a full play session. Sepa
 
 A learning project, not a full commercial arcade port. This repository demonstrates Python and Pygame fundamentals; it does not claim feature parity with the original arcade game.
 
+## Attribution and licensing
+
+This project originated as a guided learning project from [Boot.dev](https://www.boot.dev/). I wrote most of the implementation while following the course. The repository may also contain course-provided code snippets, tests and supporting functions.
+
+Subsequent development has focused on sprite reliability, projectile collision handling and headless gameplay regression tests while preserving the original arcade-style implementation.
+
+No repository-wide open-source license is granted. Third-party and course-provided material remains subject to its respective rights and terms.
+
 Part of my [GitHub project collection](https://github.com/Jontelicious).
