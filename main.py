@@ -8,6 +8,16 @@ from asteroid import Asteroid
 from shot import Shot
 
 
+def process_projectile_collisions(asteroids, shots):
+    for asteroid in asteroids.sprites():
+        for shot in shots.sprites():
+            if shot.collides_with(asteroid):
+                log_event("asteroid_shot")
+                asteroid.split()
+                shot.kill()
+                break
+
+
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -43,12 +53,7 @@ def main():
 
         updatable.update(dt)
 
-        for asteroid in asteroids:
-            for shot in shots:
-                if shot.collides_with(asteroid):
-                    log_event("asteroid_shot")
-                    asteroid.split()
-                    shot.kill()
+        process_projectile_collisions(asteroids, shots)
 
         for asteroid in asteroids:
             if player.collides_with(asteroid):

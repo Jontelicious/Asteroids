@@ -16,10 +16,10 @@ class CircleShape(pygame.sprite.Sprite):
         self.radius = radius
 
     def draw(self, screen):
-        Pass
+        pass
 
     def update(self, dt):
-        Pass
+        pass
 
     def collides_with(self, other):
         distance = pygame.math.Vector2.distance_to(self.position, other.position)

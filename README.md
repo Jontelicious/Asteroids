@@ -6,7 +6,7 @@
 
 A small Python and Pygame recreation inspired by the classic Asteroids arcade game. Built as a programming exercise to explore game loops, object-oriented design, vector movement and collision detection.
 
-[Quick start](#quick-start) · [Controls](#controls) · [Features](#features) · [Implementation](#implementation)
+[Quick start](#quick-start) · [Controls](#controls) · [Features](#features) · [Implementation](#implementation) · [Headless tests](#headless-tests)
 
 The cover is illustrative artwork, not a screenshot of the running game. The actual game uses simple white outlines on a black background.
 
@@ -68,10 +68,25 @@ Run the commands from the repository root. Dependency installation may require i
 | [`constants.py`](constants.py) | Game dimensions, speeds and timing |
 | [`logger.py`](logger.py) | Diagnostic game-state and event logging |
 
+Each frame checks projectile hits in asteroid group order. An asteroid takes at most one hit, and each hit consumes one projectile and logs one `asteroid_shot` event. Larger asteroids also log one `asteroid_split` event and create two fragments. Fragments can hit the player during the same frame's player collision check, but projectiles cannot hit them until the next frame.
+
 The game writes `game_state.jsonl` and `game_events.jsonl` in the working directory when their respective logging conditions are met. Generated logs are excluded from Git. Existing logs can be replaced when a new run first writes them.
+
+## Headless tests
+
+From the repository root, use the locked Python 3.12 environment:
+
+```bash
+uv sync --locked --python 3.12
+uv run --locked --python 3.12 python -m unittest discover -v
+```
+
+The suite uses standard-library `unittest` and Pygame without opening a window. It covers shared circle geometry, movement, firing cooldown and direction, asteroid splitting, and collision handling. Tests mock keyboard input and collision logging, so they do not write gameplay logs.
+
+The suite does not exercise physical keyboard input or a full play session. Separate SDL dummy-driver checks exercised frame rendering, clean quit, and player collision order. No graphical verification on a real display was performed.
 
 ## Project status
 
-A learning project, not a full commercial arcade port. This repository demonstrates Python and Pygame fundamentals; it does not claim feature parity with the original arcade game. The original implementation is retained, and this presentation update does not add gameplay features.
+A learning project, not a full commercial arcade port. This repository demonstrates Python and Pygame fundamentals; it does not claim feature parity with the original arcade game.
 
 Part of my [GitHub project collection](https://github.com/Jontelicious).
