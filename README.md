@@ -6,9 +6,15 @@
 
 A small Python and Pygame recreation inspired by the classic Asteroids arcade game. Built as a programming exercise to explore game loops, object-oriented design, vector movement and collision detection.
 
-[Quick start](#quick-start) · [Controls](#controls) · [Features](#features) · [Implementation](#implementation) · [Headless tests](#headless-tests)
+[Demonstration](#demonstration) · [Quick start](#quick-start) · [Controls](#controls) · [Features](#features) · [Implementation](#implementation) · [Headless tests](#headless-tests)
 
 The cover is illustrative artwork, not a screenshot of the running game. The actual game uses simple white outlines on a black background.
+
+## Demonstration
+
+![Actual Asteroids gameplay showing the player spacecraft, asteroids of different sizes and active projectiles](assets/demo-gameplay.png)
+
+Actual gameplay captured from the running Pygame application, showing its minimalist graphics, player spacecraft, asteroid field and active projectiles.
 
 ## Quick start
 
@@ -83,7 +89,7 @@ uv run --locked --python 3.12 python -m unittest discover -v
 
 The suite uses standard-library `unittest` and Pygame without opening a window. It covers shared circle geometry, movement, firing cooldown and direction, asteroid splitting, and collision handling. Tests mock keyboard input and collision logging, so they do not write gameplay logs.
 
-The suite does not exercise physical keyboard input or a full play session. Separate SDL dummy-driver checks exercised frame rendering, clean quit, and player collision order. No graphical verification on a real display was performed.
+The suite does not exercise physical keyboard input or a full play session. Separate SDL dummy-driver checks exercised frame rendering, clean quit, and player collision order. Separate manual graphical verification on Linux has also been completed. This is distinct from the automated headless regression suite.
 
 ## Project status
 
